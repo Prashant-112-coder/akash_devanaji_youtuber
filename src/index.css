@@ -18,3 +18,14 @@
 .talent-logo-placeholder b{font:800 12px var(--serif)}
 .talent-logo-placeholder small{font-size:8px;color:#e9d6b3}
 @media(max-width:720px){.hero-photo-image{min-height:350px}.talent-copy{padding-right:0;padding-top:145px}.talent-logo-upload{top:0;left:0;right:auto;width:116px;height:116px}.photo-upload-control{right:8px;bottom:8px;padding:9px 10px;font-size:9px}}
+
+
+/* Digital partner portfolio — hero identity */
+.hero-talent-logo{position:absolute;z-index:4;top:18px;right:-18px;width:116px;height:116px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#3d1553;border:1px solid #d7b45f;box-shadow:0 14px 34px #17203330;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.hero-talent-logo:hover{transform:translateY(-4px) rotate(1deg);box-shadow:0 19px 38px #1720333b}
+.hero-talent-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-talent-logo span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px;color:#e4c16c;text-align:center}
+.hero-talent-logo b{font-size:10px;letter-spacing:.08em;line-height:1.25}
+.hero-talent-logo small{font-size:7px;letter-spacing:.12em;color:#f4e6c3}
+.hero-talent-logo input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+@media(max-width:720px){.hero-talent-logo{top:12px;right:-12px;width:88px;height:88px}.hero-photo-image{object-position:center 18%}}
