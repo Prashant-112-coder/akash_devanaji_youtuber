@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight, ArrowRight, Menu, X, Users, Play, Clapperboard, Megaphone, Camera,
@@ -47,6 +47,15 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [heroImage, setHeroImage] = useState("");
   const [talentLogo, setTalentLogo] = useState("");
+  useEffect(() => {
+    Promise.all([
+      fetch("/images/akash-hero.b64").then(r => { if (!r.ok) throw new Error("Portrait asset unavailable"); return r.text(); }),
+      fetch("/images/uk-talent-logo.b64").then(r => { if (!r.ok) throw new Error("Logo asset unavailable"); return r.text(); })
+    ]).then(([portrait, logo]) => {
+      setHeroImage(`data:image/webp;base64,${portrait.trim()}`);
+      setTalentLogo(`data:image/webp;base64,${logo.trim()}`);
+    }).catch(error => console.error("Portfolio media could not be loaded:", error));
+  }, []);
   const closeMenu = () => setMenuOpen(false);
   const readImage = (file, setter) => {
     if (!file || !file.type.startsWith("image/")) return;
