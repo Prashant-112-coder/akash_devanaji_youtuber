@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight, ArrowRight, Menu, X, Users, Play, HeartPulse, Clapperboard, Megaphone, Camera,
+  ArrowUpRight, ArrowRight, Menu, X, Users, Play, Clapperboard, Megaphone, Camera,
   CalendarDays, MapPin, Mail, Phone, Sparkles, ArrowDownRight,
-  Mic2, BriefcaseBusiness, ExternalLink
+  Building2, Mic2, BriefcaseBusiness, ExternalLink
 } from "lucide-react";
 
 const rise = {
