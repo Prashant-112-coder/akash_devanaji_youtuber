@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   ArrowUpRight, ArrowRight, Menu, X, Users, Play, HeartPulse, Clapperboard, Megaphone, Camera,
   CalendarDays, MapPin, Mail, Phone, Sparkles, ArrowDownRight,
-  Stethoscope, Building2, Mic2, BriefcaseBusiness, ExternalLink, Instagram
+  Stethoscope, Building2, Mic2, BriefcaseBusiness, ExternalLink
 } from "lucide-react";
 
 const rise = {
@@ -149,7 +149,7 @@ export default function App() {
       <section className="contact-section" id="contact">
         <div className="container contact-grid">
           <div><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let's make<br /><em>it meaningful.</em></h2><p>Whether you're growing a healthcare brand, planning an event or exploring a creative partnership, I'd love to hear what you're working on.</p></div>
-          <div className="contact-card"><span className="eyebrow">GET IN TOUCH</span><a href="mailto:akashdivanji@gmail.com"><Mail /> akashdivanji@gmail.com <ArrowUpRight /></a><a href="tel:+917676252039"><Phone /> +91 76762 52039 <ArrowUpRight /></a><a href="https://instagram.com/akash_divanaji" target="_blank" rel="noreferrer"><Instagram /> @akash_divanaji <ArrowUpRight /></a><div className="contact-note">For partnerships, campaigns, events and creative enquiries.</div></div>
+          <div className="contact-card"><span className="eyebrow">GET IN TOUCH</span><a href="mailto:akashdivanji@gmail.com"><Mail /> akashdivanji@gmail.com <ArrowUpRight /></a><a href="tel:+917676252039"><Phone /> +91 76762 52039 <ArrowUpRight /></a><a href="https://instagram.com/akash_divanaji" target="_blank" rel="noreferrer"><Camera /> @akash_divanaji <ArrowUpRight /></a><div className="contact-note">For partnerships, campaigns, events and creative enquiries.</div></div>
         </div>
       </section>
     </main>
