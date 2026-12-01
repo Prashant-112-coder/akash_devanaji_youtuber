@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight, ArrowRight, Menu, X, Instagram, Facebook, Youtube,
-  Linkedin, Play, HeartPulse, Clapperboard, Megaphone, Camera,
+  ArrowUpRight, ArrowRight, Menu, X, Users, Play, HeartPulse, Clapperboard, Megaphone, Camera,
   CalendarDays, MapPin, Mail, Phone, Sparkles, ArrowDownRight,
   Stethoscope, Building2, Mic2, BriefcaseBusiness, ExternalLink
 } from "lucide-react";
@@ -13,9 +12,9 @@ const rise = {
 };
 
 const socials = [
-  { name: "Instagram", value: "65K+", Icon: Instagram, href: "https://instagram.com/akash_divanaji" },
-  { name: "Facebook", value: "31K+", Icon: Facebook, href: "#" },
-  { name: "YouTube", value: "20K+", Icon: Youtube, href: "#" },
+  { name: "Instagram", value: "65K+", Icon: Camera, href: "https://instagram.com/akash_divanaji" },
+  { name: "Facebook", value: "31K+", Icon: Users, href: "#" },
+  { name: "YouTube", value: "20K+", Icon: Play, href: "#" },
   { name: "X / Twitter", value: "10K+", Icon: ExternalLink, href: "#" }
 ];
 
