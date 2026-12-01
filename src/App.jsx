@@ -45,7 +45,15 @@ function SectionHeading({ eyebrow, title, note, light = false }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [heroImage, setHeroImage] = useState("");
+  const [talentLogo, setTalentLogo] = useState("");
   const closeMenu = () => setMenuOpen(false);
+  const readImage = (file, setter) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => setter(reader.result);
+    reader.readAsDataURL(file);
+  };
   const nav = [["About", "#about"], ["Expertise", "#expertise"], ["Work", "#work"], ["UK Talent Show", "#talent"], ["Contact", "#contact"]];
 
   return <div className="site-shell">
@@ -77,7 +85,10 @@ export default function App() {
         </div>
         <motion.div className="hero-visual" initial={{ opacity: 0, x: 25 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .8, delay: .12 }}>
           <div className="hero-photo-wrap">
-            <PhotoPlaceholder label="Add Akash's original hero portrait" className="hero-photo" />
+            <div className="hero-photo-frame">
+              {heroImage ? <img className="hero-photo-image" src={heroImage} alt="Akash Divanaji" /> : <PhotoPlaceholder label="Akash's original portrait" className="hero-photo" />}
+              <label className="photo-upload-control"><Camera size={14} /> {heroImage ? "Change photograph" : "Add photograph"}<input type="file" accept="image/*" onChange={e => readImage(e.target.files?.[0], setHeroImage)} /></label>
+            </div>
             <div className="photo-index">01 <span> / THE CREATOR</span></div>
           </div>
           <div className="floating-note"><span className="note-icon"><Mic2 size={18} /></span><span><b>On stage & on screen</b><small>Creator · Host · Organiser</small></span></div>
@@ -127,7 +138,11 @@ export default function App() {
 
       <section className="talent-section" id="talent">
         <div className="container talent-grid">
-          <div className="talent-copy"><span className="eyebrow">A PLATFORM FOR VOICES</span><div className="talent-title"><span className="talent-monogram">U<span>2</span></span><h2>UK Talent<br /><em>Show.</em></h2></div><p>A platform for voices, ideas and confident communication across Karnataka. Built around the belief that talent deserves a stage and every voice deserves to be heard.</p><div className="talent-facts"><span><Mic2 /> Founder & organiser</span><span><MapPin /> Karnataka</span></div><a href="#contact" className="button button-light">Explore the story <ArrowUpRight size={16} /></a></div>
+          <div className="talent-copy"><span className="eyebrow">A PLATFORM FOR VOICES</span><div className="talent-title"><span className="talent-monogram">U<span>2</span></span><h2>UK Talent<br /><em>Show.</em></h2></div>
+            <label className="talent-logo-upload">
+              {talentLogo ? <img src={talentLogo} alt="UK Talent Show logo" /> : <span className="talent-logo-placeholder"><Mic2 size={22} /><b>UK Talent Show</b><small>Add the official logo</small></span>}
+              <input type="file" accept="image/*" onChange={e => readImage(e.target.files?.[0], setTalentLogo)} />
+            </label><p>A platform for voices, ideas and confident communication across Karnataka. Built around the belief that talent deserves a stage and every voice deserves to be heard.</p><div className="talent-facts"><span><Mic2 /> Founder & organiser</span><span><MapPin /> Karnataka</span></div><a href="#contact" className="button button-light">Explore the story <ArrowUpRight size={16} /></a></div>
           <div className="talent-gallery"><PhotoPlaceholder label="Add original UK Talent Show stage photo" className="talent-photo-main" /><PhotoPlaceholder label="Add original event group photo" className="talent-photo-small" /><div className="gallery-caption">THE PEOPLE. THE ENERGY. THE STAGE.</div></div>
         </div>
       </section>
