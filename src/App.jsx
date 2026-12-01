@@ -1,181 +1,30 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowUpRight, ArrowRight, Menu, X, Users, Play, Clapperboard, Megaphone, Camera,
-  CalendarDays, MapPin, Mail, Phone, Sparkles, ArrowDownRight,
-  Building2, Mic2, BriefcaseBusiness, ExternalLink
-} from "lucide-react";
-
-const rise = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] } }
-};
-
-const socials = [
-  { name: "Instagram", value: "65K+", Icon: Camera, href: "https://instagram.com/akash_divanaji" },
-  { name: "Facebook", value: "31K+", Icon: Users, href: "#" },
-  { name: "YouTube", value: "20K+", Icon: Play, href: "#" },
-  { name: "X / Twitter", value: "10K+", Icon: ExternalLink, href: "#" }
+import {useEffect,useState} from "react";
+import {motion} from "framer-motion";
+import {ArrowRight,ArrowUpRight,Menu,X,Instagram,Facebook,Youtube,Camera,Video,Layers3,Megaphone,Mic2,Sparkles,Users,Mail,Phone,MapPin,Play,BriefcaseBusiness} from "lucide-react";
+const nav=[["About","about"],["Services","services"],["UK Talent Show","talent"],["Collaborations","collaborations"],["Contact","contact"]];
+const services=[
+[Video,"Video & Reels Creation","Engaging short-form videos, stories and creative content built to capture attention."],
+[Layers3,"Social Media Management","Consistent content planning, publishing and community growth across platforms."],
+[Camera,"Digital Branding & Strategy","A clear digital identity, thoughtful storytelling and a recognisable online presence."],
+[Megaphone,"Advertising & Campaigns","Creative campaigns that connect brands with the audiences that matter."]
 ];
-
-const services = [
-  { no: "01", Icon: Clapperboard, title: "Reels & video production", copy: "Short-form stories that make people stop, watch and remember." },
-  { no: "02", Icon: Sparkles, title: "Personal branding", copy: "A distinctive voice and visual presence that help people and brands stand out." },
-  { no: "03", Icon: Camera, title: "Social media management", copy: "A consistent digital presence across content, community and campaigns." },
-  { no: "04", Icon: Megaphone, title: "Digital advertising", copy: "Focused Instagram and Facebook campaigns for awareness and enquiries." }
-];
-
-function PhotoPlaceholder({ label, className = "", ratio = "portrait" }) {
-  return <div className={`photo-placeholder ${ratio} ${className}`} aria-label={label}>
-    <div className="photo-placeholder-inner">
-      <Camera size={23} strokeWidth={1.5} />
-      <span>{label}</span>
-      <small>Original photograph goes here</small>
-    </div>
-  </div>;
+const stats=[[Instagram,"65K+","Instagram Followers","instagram","https://instagram.com/akash_divanaji"],[Facebook,"31K+","Facebook Followers","facebook","#"],[Youtube,"20K+","YouTube Subscribers","youtube","#"],[ArrowUpRight,"10K+","X (Twitter) Followers","x","#"]];
+function App(){
+ const [open,setOpen]=useState(false),[photo,setPhoto]=useState(""),[logo,setLogo]=useState("");
+ useEffect(()=>{Promise.all(["/images/akash-hero.b64","/images/uk-talent-logo.b64"].map(u=>fetch(u).then(r=>r.text()))).then(([p,l])=>{setPhoto("data:image/webp;base64,"+p.trim());setLogo("data:image/webp;base64,"+l.trim())}).catch(console.error)},[]);
+ const upload=(f,fn)=>{if(!f)return;let r=new FileReader();r.onload=()=>fn(r.result);r.readAsDataURL(f)};
+ const placeholder=(text,wide=false)=><div className={wide?"media-placeholder wide":"media-placeholder"}><Camera/><b>{text}</b><small>Original project photograph</small></div>;
+ return <div className="site" id="top">
+ <header className="header"><a className="brand" href="#top"><b className="brand-mark">A</b><span><strong>Akash Divanaji</strong><small>Digital Creator <i>·</i> Digital Partner</small></span></a><button className="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?"nav show":"nav"}>{nav.map(([n,id])=><a href={"#"+id} key={id} onClick={()=>setOpen(false)}>{n}</a>)}<a className="nav-cta" href="#contact">Let's Talk <ArrowUpRight size={15}/></a></nav><div className="head-social"><a href="https://youtube.com"><Youtube/></a><a href="https://instagram.com/akash_divanaji"><Instagram/></a><a href="#"><Facebook/></a><a href="#">𝕏</a></div></header>
+ <main>
+ <section className="hero"><div className="orb orb1"/><div className="orb orb2"/><div className="hero-inner wrap"><motion.div className="hero-copy" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}}><span className="pill"><Sparkles size={15}/> DIGITAL CREATOR & DIGITAL PARTNER</span><h1>Let's grow your<br/>digital presence <em>—<br/>together.</em></h1><h2>Akash Divanaji</h2><div className="role">Digital Creator <b>·</b> Digital Partner <b>·</b> Founder & Organiser – UK Talent Show</div><p>I create meaningful digital stories, build memorable online experiences and help people, creators and brands connect with the audiences that matter.</p><div className="actions"><a className="primary" href="#contact">Work With Me <ArrowRight/></a><a className="outline" href="#about"><Play/> Discover My Story</a></div><div className="availability"><span><MapPin/> Karnataka, India</span><i/> Available for collaborations & projects</div></motion.div>
+ <motion.div className="hero-art" initial={{opacity:0,x:25}} animate={{opacity:1,x:0}} transition={{duration:.8,delay:.1}}><div className="shape shape-a"/><div className="shape shape-b"/><div className="portrait-frame">{photo?<img src={photo} alt="Akash Divanaji speaking on stage"/>:placeholder("Add original portrait")}<label className="photo-change"><Camera/> Change photo<input type="file" accept="image/*" onChange={e=>upload(e.target.files?.[0],setPhoto)}/></label></div><div className="logo-card">{logo?<img src={logo} alt="UK Talent Show logo"/>:<b>UK TALENT SHOW</b>}<label><input type="file" accept="image/*" onChange={e=>upload(e.target.files?.[0],setLogo)}/></label></div><div className="signature">Akash Divanaji</div><div className="float-note"><span><Mic2/></span><div><b>On stage & online</b><small>Creator · Host · Organiser</small></div></div></motion.div></div></section>
+ <section className="stats"><div className="wrap stats-row"><div className="stats-title"><small>A COMMUNITY IN MOTION</small><b>Digital reach.<br/>Real connections.</b></div>{stats.map(([I,v,n,t,u])=><a className="stat" href={u} key={n} target="_blank" rel="noreferrer"><i className={t}><I/></i><span><b>{v}</b><small>{n}</small></span></a>)}</div></section>
+ <section className="services section" id="services"><div className="wrap"><div className="center"><small className="eyebrow">WHAT I DO</small><h2>Creative ideas. <em>Real impact.</em></h2><p>End-to-end digital support to make your story visible, trusted and memorable.</p></div><div className="service-grid">{services.map(([I,t,d],i)=><motion.article className="service-card" key={t} whileHover={{y:-6}}><span className="service-icon"><I/></span><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><a href="#contact">Explore service <ArrowUpRight/></a></motion.article>)}</div></div></section>
+ <section className="about section" id="about"><div className="wrap about-grid"><div className="about-image">{photo?<img src={photo} alt="Akash Divanaji"/>:placeholder("Original portrait")}<span className="stamp"><Sparkles/> CREATIVITY<br/>WITH PURPOSE</span></div><div><small className="eyebrow">GET TO KNOW ME</small><h2>Ideas deserve<br/><em>to be seen.</em></h2><h3>I'm Akash Divanaji — a digital creator, communicator and digital partner who believes in the power of authentic stories.</h3><p>I work across content creation, social media, branding and live experiences. From shaping a first idea to bringing a campaign or event to life, I enjoy creating work that feels genuine and brings people together.</p><div className="tags"><span><Camera/> Digital storytelling</span><span><Users/> Community building</span><span><Mic2/> Events & hosting</span></div><a className="link" href="#contact">Let's create something <ArrowUpRight/></a></div></div></section>
+ <section className="talent section" id="talent"><div className="wrap talent-grid"><div><small className="eyebrow">FOUNDER & ORGANISER</small><h2>A stage for<br/><em>every talent.</em></h2><p>UK Talent Show is a platform built to celebrate creativity, confidence and talent — bringing performers and audiences together through unforgettable experiences.</p><a className="light-btn" href="#contact">Collaborate with the show <ArrowUpRight/></a></div><div className="talent-image">{logo&&<img className="talent-logo" src={logo} alt="UK Talent Show"/>}{placeholder("Add UK Talent Show event photograph",true)}<small>THE ENERGY. THE PEOPLE. THE STAGE.</small></div></div></section>
+ <section className="collabs section" id="collaborations"><div className="wrap"><div className="collab-heading"><div><small className="eyebrow">WORK IN PROGRESS & PARTNERSHIPS</small><h2>Good things happen<br/><em>when we collaborate.</em></h2><p>Ongoing projects, creative partnerships and brands we're building things with.</p></div><small>ONGOING WORK<br/><b>PROJECTS & PEOPLE</b></small></div><div className="collab-grid"><article><i><BriefcaseBusiness/></i><div><small>ONGOING PROJECT</small><h3>Featured collaboration</h3><p>Add the partner's original logo, project name and a short description of the work taking place.</p></div><ArrowUpRight/></article><article><i><Users/></i><div><small>CREATIVE PARTNERSHIP</small><h3>Working together</h3><p>Showcase the organisation, team or creator and highlight what we're creating together.</p></div><ArrowUpRight/></article><article className="add-collab"><i>+</i><div><small>YOUR BRAND HERE</small><h3>Let's build something</h3><p>Have a project or partnership in mind? Let's make it happen.</p><a href="#contact">Start a collaboration <ArrowRight/></a></div></article></div></div></section>
+ <section className="contact section" id="contact"><div className="wrap contact-grid"><div><small className="eyebrow">HAVE A PROJECT IN MIND?</small><h2>Let's make<br/><em>it happen.</em></h2><p>For brand partnerships, digital projects, events and creative collaborations — get in touch.</p></div><div className="contact-card"><small className="eyebrow">START A CONVERSATION</small><a href="mailto:akashdivanji@gmail.com"><Mail/> akashdivanji@gmail.com <ArrowUpRight/></a><a href="tel:+917676252039"><Phone/> +91 76762 52039 <ArrowUpRight/></a><a href="https://instagram.com/akash_divanaji"><Instagram/> @akash_divanaji <ArrowUpRight/></a></div></div></section>
+ </main><footer className="footer wrap"><a className="brand" href="#top"><b className="brand-mark">A</b><span><strong>Akash Divanaji</strong><small>Digital Creator <i>·</i> Digital Partner</small></span></a><small>© {new Date().getFullYear()} Akash Divanaji. All rights reserved.</small><a href="#top">BACK TO TOP ↑</a></footer></div>
 }
-
-function SectionHeading({ eyebrow, title, note, light = false }) {
-  return <div className={`section-heading ${light ? "light" : ""}`}>
-    <span className="eyebrow">{eyebrow}</span>
-    <h2>{title}</h2>
-    {note && <p>{note}</p>}
-  </div>;
-}
-
-export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [heroImage, setHeroImage] = useState("");
-  const [talentLogo, setTalentLogo] = useState("");
-  useEffect(() => {
-    Promise.all([
-      fetch("/images/akash-hero.b64").then(r => { if (!r.ok) throw new Error("Portrait asset unavailable"); return r.text(); }),
-      fetch("/images/uk-talent-logo.b64").then(r => { if (!r.ok) throw new Error("Logo asset unavailable"); return r.text(); })
-    ]).then(([portrait, logo]) => {
-      setHeroImage(`data:image/webp;base64,${portrait.trim()}`);
-      setTalentLogo(`data:image/webp;base64,${logo.trim()}`);
-    }).catch(error => console.error("Portfolio media could not be loaded:", error));
-  }, []);
-  const closeMenu = () => setMenuOpen(false);
-  const readImage = (file, setter) => {
-    if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => setter(reader.result);
-    reader.readAsDataURL(file);
-  };
-  const nav = [["About", "#about"], ["Expertise", "#expertise"], ["Work", "#work"], ["UK Talent Show", "#talent"], ["Contact", "#contact"]];
-
-  return <div className="site-shell">
-    <div className="announcement"><span className="announcement-dot" /> Independent creator. Digital partner. <a href="#contact">Let's work together <ArrowUpRight size={13} /></a></div>
-    <header className="header">
-      <a className="wordmark" href="#top" aria-label="Akash Divanaji home">
-        <span className="mark">A<span>.</span></span><span>AKASH <b>DIVANAJI</b><small>CREATOR · COMMUNICATOR · PARTNER</small></span>
-      </a>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-      <nav className={menuOpen ? "nav open" : "nav"}>
-        {nav.map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
-        <a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <ArrowUpRight size={15} /></a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section className="hero container">
-        <div className="hero-copy">
-          <motion.div initial="hidden" animate="visible" variants={rise}>
-            <div className="eyebrow hero-eyebrow"><span /> DIGITAL CREATOR & PARTNER</div>
-            <h1>Good stories<br />make a <em>real</em><br /><span>difference.</span></h1>
-            <p className="hero-lede">I partner with people, creators and brands to shape ideas into meaningful digital stories, memorable experiences and stronger connections.</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#contact">Let's collaborate <ArrowUpRight size={17} /></a>
-              <a className="text-link" href="#expertise">Explore what I do <ArrowRight size={16} /></a>
-            </div>
-            <div className="hero-meta"><span><MapPin size={14} /> Karnataka, India</span><span className="meta-divider" /><span>Available for select projects</span></div>
-          </motion.div>
-        </div>
-        <motion.div className="hero-visual" initial={{ opacity: 0, x: 25 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .8, delay: .12 }}>
-          <div className="hero-photo-wrap">
-            <div className="hero-photo-frame">
-              {heroImage ? <img className="hero-photo-image" src={heroImage} alt="Akash Divanaji" /> : <PhotoPlaceholder label="Akash's original portrait" className="hero-photo" />}
-              <label className="photo-upload-control"><Camera size={14} /> {heroImage ? "Change photograph" : "Add photograph"}<input type="file" accept="image/*" onChange={e => readImage(e.target.files?.[0], setHeroImage)} /></label>
-              <label className="hero-talent-logo" title="Upload the official UK Talent Show logo">{talentLogo ? <img src={talentLogo} alt="UK Talent Show logo" /> : <span><Mic2 size={17}/><b>UK TALENT SHOW</b><small>ADD OFFICIAL LOGO</small></span>}<input type="file" accept="image/*" onChange={e => readImage(e.target.files?.[0], setTalentLogo)} /></label>
-            </div>
-            <div className="photo-index">01 <span> / THE CREATOR</span></div>
-          </div>
-          <div className="floating-note"><span className="note-icon"><Mic2 size={18} /></span><span><b>On stage & on screen</b><small>Creator · Host · Organiser</small></span></div>
-          <div className="hero-side-caption">AKASH DIVANAJI <span>— PERSONAL PORTFOLIO</span></div>
-        </motion.div>
-        <div className="hero-bottomline"><span>CREATIVE THINKING</span><span>HUMAN CONNECTION</span><span>MEANINGFUL IMPACT</span><ArrowDownRight size={17} /></div>
-      </section>
-
-      <section className="social-strip">
-        <div className="container social-inner">
-          <div className="social-intro"><span className="eyebrow">A COMMUNITY IN MOTION</span><b>Digital reach,<br />real conversations.</b></div>
-          {socials.map(({ name, value, Icon, href }) => <a className="social-stat" href={href} key={name} target="_blank" rel="noreferrer"><Icon size={20} /><strong>{value}</strong><span>{name}</span><ArrowUpRight className="stat-arrow" size={14} /></a>)}
-        </div>
-      </section>
-
-      <section className="section container" id="about">
-        <div className="about-grid">
-          <div className="about-aside"><span className="eyebrow">A LITTLE ABOUT ME</span><span className="giant-number">01</span><PhotoPlaceholder label="Add original candid / portrait photo" className="about-photo" /></div>
-          <div className="about-content">
-            <SectionHeading eyebrow="THE PERSON BEHIND THE WORK" title={<>A creative mind.<br /><em>A digital partner.</em></>} />
-            <p className="large-copy">I'm Akash Divanaji — a digital media creator, host and creative partner who enjoys bringing people, ideas and brands together.</p>
-            <p className="body-copy">I bring ideas to life through thoughtful content, social media, event experiences and collaborations. My focus is simple: understand the story, connect with the right audience and create work that feels genuine.</p>
-            <div className="credential-row"><div><Camera /><b>Digital creator</b><span>Content & storytelling</span></div><div><Sparkles /><b>5–6 years</b><span>Social media experience</span></div><div><Mic2 /><b>Founder & organiser</b><span>UK Talent Show</span></div></div>
-            <a className="text-link" href="#contact">A little more about working together <ArrowUpRight size={16} /></a>
-          </div>
-        </div>
-      </section>
-
-      <section className="expertise-section" id="expertise">
-        <div className="container section">
-          <SectionHeading eyebrow="HOW I CAN HELP" title={<>Creative work with<br /><em>a clear purpose.</em></>} note="From the first idea to the final post, every detail should help your audience understand, connect and act." />
-          <div className="service-grid">
-            {services.map(({ no, Icon, title, copy }) => <motion.article className="service-card" key={no} whileHover={{ y: -6 }} transition={{ duration: .2 }}>
-              <div className="service-top"><span>{no} / 04</span><Icon size={23} /></div><h3>{title}</h3><p>{copy}</p><a href="#contact" aria-label={`Enquire about ${title}`}><ArrowUpRight size={19} /></a>
-            </motion.article>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="section container" id="work">
-        <div className="work-heading"><SectionHeading eyebrow="SELECTED WORK & MOMENTS" title={<>The work is the<br /><em>best introduction.</em></>} note="A curated look at digital content, creative partnerships and live experiences. Original project media will be added here." /><div className="work-side-note">A visual journal<br />of people, places<br />and projects.</div></div>
-        <div className="portfolio-grid">
-          <div className="portfolio-large"><PhotoPlaceholder label="Upload original brand / campaign work" ratio="landscape" /><div className="portfolio-caption"><span>01 — CREATIVE PARTNERSHIPS</span><b>Stories that connect</b></div></div>
-          <div className="portfolio-stack"><div><PhotoPlaceholder label="Upload original video / creator still" ratio="landscape" /><div className="portfolio-caption"><span>02 — DIGITAL CONTENT</span><b>Made to connect</b></div></div><div><PhotoPlaceholder label="Upload original event photograph" ratio="landscape" /><div className="portfolio-caption"><span>03 — LIVE EVENTS</span><b>Moments worth sharing</b></div></div></div>
-        </div>
-      </section>
-
-      <section className="talent-section" id="talent">
-        <div className="container talent-grid">
-          <div className="talent-copy"><span className="eyebrow">A PLATFORM FOR VOICES</span><div className="talent-title"><span className="talent-monogram">U<span>2</span></span><h2>UK Talent<br /><em>Show.</em></h2></div>
-<p>A platform for voices, ideas and confident communication across Karnataka. Built around the belief that talent deserves a stage and every voice deserves to be heard.</p><div className="talent-facts"><span><Mic2 /> Founder & organiser</span><span><MapPin /> Karnataka</span></div><a href="#contact" className="button button-light">Explore the story <ArrowUpRight size={16} /></a></div>
-          <div className="talent-gallery"><PhotoPlaceholder label="Add original UK Talent Show stage photo" className="talent-photo-main" /><PhotoPlaceholder label="Add original event group photo" className="talent-photo-small" /><div className="gallery-caption">THE PEOPLE. THE ENERGY. THE STAGE.</div></div>
-        </div>
-      </section>
-
-      <section className="section container collaboration" id="collaborations">
-        <div className="collab-top"><SectionHeading eyebrow="GOOD WORK IS BUILT TOGETHER" title={<>People, brands &<br /><em>shared ambitions.</em></>} note="A space to highlight the brands, organisations, creators and teams I've collaborated with — including their logos, the work we created and the story behind each partnership." /><span className="collab-count">COLLABORATIONS<br /><b>— A GROWING LIST</b></span></div>
-        <div className="collab-empty">
-          <div className="collab-empty-mark"><BriefcaseBusiness size={25} /></div>
-          <div><b>Partner stories coming here.</b><p>Original partner logos, project names and a short description of the work will appear in this space.</p></div>
-          <span className="upload-label">LOGO / PROJECT PLACEHOLDER</span>
-        </div>
-        <div className="collab-empty secondary-empty">
-          <div className="collab-empty-mark"><Building2 size={24} /></div>
-          <div><b>Open to meaningful collaborations.</b><p>Brands · Creators · Events · Organisations</p></div>
-          <a href="#contact" className="text-link">Let's talk <ArrowUpRight size={15} /></a>
-        </div>
-      </section>
-
-      <section className="contact-section" id="contact">
-        <div className="container contact-grid">
-          <div><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let's make<br /><em>it meaningful.</em></h2><p>Whether you're building a brand, planning an event, creating content or exploring a digital partnership, I'd love to hear what you're working on.</p></div>
-          <div className="contact-card"><span className="eyebrow">GET IN TOUCH</span><a href="mailto:akashdivanji@gmail.com"><Mail /> akashdivanji@gmail.com <ArrowUpRight /></a><a href="tel:+917676252039"><Phone /> +91 76762 52039 <ArrowUpRight /></a><a href="https://instagram.com/akash_divanaji" target="_blank" rel="noreferrer"><Camera /> @akash_divanaji <ArrowUpRight /></a><div className="contact-note">For partnerships, campaigns, events and creative enquiries.</div></div>
-        </div>
-      </section>
-    </main>
-
-    <footer className="footer container"><a className="wordmark footer-wordmark" href="#top"><span className="mark">A<span>.</span></span><span>AKASH <b>DIVANAJI</b><small>CREATOR · COMMUNICATOR · PARTNER</small></span></a><span>© {new Date().getFullYear()} Akash Divanaji. All rights reserved.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></footer>
-  </div>;
-}
+export default App;
