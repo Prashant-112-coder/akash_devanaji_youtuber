@@ -6,3 +6,75 @@
 
 .talent-stage-photo{display:block;width:100%;height:340px;object-fit:cover;object-position:center 18%;border-radius:20px;border:1px solid #ffffff38;box-shadow:0 20px 45px #090d2850}
 @media(max-width:760px){.talent-stage-photo{height:265px}}
+
+
+/* Reference-inspired premium hero refresh */
+:root{--blue:#1478ed;--ink:#172443}
+body{background:#f7f9ff}
+.header{height:76px;width:min(1380px,calc(100% - 64px))}
+.hero{background:linear-gradient(112deg,#f8faff 0%,#f1f5ff 48%,#e8f0ff 100%)}
+.hero-inner{min-height:555px;grid-template-columns:1.02fr .98fr;gap:18px;padding-top:24px;padding-bottom:28px}
+.hero h1{font-size:clamp(49px,5.1vw,72px);line-height:1.03;letter-spacing:-.072em;margin:22px 0 16px}
+.hero h1 em{color:#1478ed}
+.pill{background:linear-gradient(100deg,#e9f2ff,#dceaff);border:1px solid #d7e6ff;color:#142c53;letter-spacing:0;font-size:12px;padding:10px 16px}
+.hero-copy>p{font-size:15px;line-height:1.65;color:#273653;max-width:510px;margin-top:13px}
+.hero-copy h2{font-size:29px;margin-top:2px}
+.role{font-size:12px;color:#263b60}
+.actions{margin-top:22px}
+.primary{padding:14px 25px;background:linear-gradient(100deg,#087df5,#2461e8);box-shadow:0 10px 22px #1877ed30}
+.outline{padding:13px 21px;background:#ffffffa8}
+.hero-art{min-height:490px}
+.shape-a{width:86%;height:91%;right:1%;top:3%;background:linear-gradient(135deg,#d9e8ff 0%,#b7d2ff 54%,#e4edff 100%);border-radius:46% 54% 48% 52%}
+.shape-b{width:70%;height:88%;left:-3%;top:6%;background:linear-gradient(145deg,#f9fbff99,#c8dcff99);border:1px solid #ffffffb8}
+.portrait-frame{width:min(76%,420px);height:450px;border-radius:190px 190px 26px 26px;border:6px solid #ffffffdc;box-shadow:0 22px 55px #31558d25;transform:translateX(-3%)}
+.portrait-frame>img{object-position:center 12%}
+.logo-card{width:164px;height:164px;right:0;top:5%;border-radius:27px;background:linear-gradient(145deg,#27134d,#45317d);border:5px solid #ffffffd9}
+.signature{right:3%;bottom:9%;font-size:34px}
+.float-note{left:-1%;bottom:8%;background:#ffffffed}
+.stats{padding:18px 0;background:#ffffffa8}
+.stats-row{grid-template-columns:repeat(4,1fr);gap:0;padding:0 14px;border:1px solid #ffffff;border-radius:22px;background:#ffffff9c;box-shadow:0 12px 34px #254a8010;backdrop-filter:blur(14px)}
+.stats-title{display:none}
+.stat{min-height:74px;justify-content:center;border-left:1px solid #dce5f3;padding:8px 15px}
+.stat:first-of-type{border-left:0}
+.stat>i{width:48px;height:48px;border-radius:15px}
+.stat b{font-size:26px}
+.stat small{font-size:11px}
+.services{background:linear-gradient(180deg,#f6f8ff,#eef3ff)}
+.center h2{margin-top:12px}
+.service-grid{gap:15px;margin-top:34px}
+.service-card{border-radius:19px;background:#ffffffd9;box-shadow:0 10px 28px #26416c0b;border-color:#edf1f8}
+.service-card h3{font-size:15px}
+.service-card p{font-size:11px}
+.about{background:#fff}
+.collabs{background:linear-gradient(180deg,#fbfcff,#f4f7ff)}
+.contact{background:linear-gradient(110deg,#eaf2ff,#f7f9ff)}
+@media(max-width:1100px){
+ .hero-inner{grid-template-columns:1fr .95fr}
+ .hero h1{font-size:clamp(45px,5.5vw,62px)}
+ .portrait-frame{height:410px}
+ .stats-row{grid-template-columns:repeat(4,1fr)}
+ .stat{padding:8px 9px;gap:8px}
+ .stat b{font-size:22px}
+ .stat small{font-size:9px}
+}
+@media(max-width:760px){
+ .header{height:72px}
+ .hero-inner{display:flex;flex-direction:column;align-items:stretch;min-height:unset;padding-top:36px;padding-bottom:26px;gap:12px}
+ .hero h1{font-size:clamp(43px,10.7vw,62px);margin:19px 0 14px}
+ .hero-copy>p{font-size:13px}
+ .hero-art{min-height:390px;margin-top:10px}
+ .portrait-frame{width:69%;height:355px}
+ .logo-card{width:112px;height:112px}
+ .signature{font-size:25px}
+ .stats{padding:14px 0}
+ .stats-row{grid-template-columns:repeat(2,1fr);padding:5px;border-radius:18px}
+ .stat{min-height:65px;border-left:0;padding:7px 9px;justify-content:flex-start}
+ .stat:nth-of-type(2n){border-left:1px solid #dce5f3}
+ .stat b{font-size:21px}
+ .stat small{font-size:9px}
+}
+@media(max-width:390px){
+ .hero-art{min-height:340px}
+ .portrait-frame{height:315px}
+ .logo-card{width:92px;height:92px}
+}
