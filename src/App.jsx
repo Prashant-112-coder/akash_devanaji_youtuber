@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import {motion} from "framer-motion";
-import {ArrowRight,ArrowUpRight,Menu,X,Instagram,Facebook,Youtube,Camera,Video,Layers3,Megaphone,Mic2,Sparkles,Users,Mail,Phone,MapPin,Play,BriefcaseBusiness} from "lucide-react";
+import {ArrowRight,ArrowUpRight,Menu,X,Camera as Instagram,Users as Facebook,Play as Youtube,Camera,Video,Layers3,Megaphone,Mic2,Sparkles,Users,Mail,Phone,MapPin,Play,BriefcaseBusiness} from "lucide-react";
 const nav=[["About","about"],["Services","services"],["UK Talent Show","talent"],["Collaborations","collaborations"],["Contact","contact"]];
 const services=[
 [Video,"Video & Reels Creation","Engaging short-form videos, stories and creative content built to capture attention."],
@@ -27,3 +27,5 @@ function App(){
  <section className="contact section" id="contact"><div className="wrap contact-grid"><div><small className="eyebrow">HAVE A PROJECT IN MIND?</small><h2>Let's make<br/><em>it happen.</em></h2><p>For brand partnerships, digital projects, events and creative collaborations — get in touch.</p></div><div className="contact-card"><small className="eyebrow">START A CONVERSATION</small><a href="mailto:akashdivanji@gmail.com"><Mail/> akashdivanji@gmail.com <ArrowUpRight/></a><a href="tel:+917676252039"><Phone/> +91 76762 52039 <ArrowUpRight/></a><a href="https://instagram.com/akash_divanaji"><Instagram/> @akash_divanaji <ArrowUpRight/></a></div></div></section>
  </main><footer className="footer wrap"><a className="brand" href="#top"><b className="brand-mark">A</b><span><strong>Akash Divanaji</strong><small>Digital Creator <i>·</i> Digital Partner</small></span></a><small>© {new Date().getFullYear()} Akash Divanaji. All rights reserved.</small><a href="#top">BACK TO TOP ↑</a></footer></div>
 }
+
+export default App;
