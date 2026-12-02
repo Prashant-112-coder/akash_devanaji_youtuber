@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import {motion} from "framer-motion";
-import {ArrowRight,ArrowUpRight,Menu,X,Instagram,Facebook,Youtube,Video,Layers3,Camera,Megaphone,Mic2,Sparkles,Users,Mail,MapPin,Play,CheckCircle2,Send,Clapperboard,Target,Building2} from "lucide-react";
+import {ArrowRight,ArrowUpRight,Menu,X,Camera as Instagram,Users as Facebook,Play as Youtube,Video,Layers3,Camera,Megaphone,Mic2,Sparkles,Users,Mail,MapPin,Play,CheckCircle2,Send,Clapperboard,Target,Building2} from "lucide-react";
 
 const nav=[["About","about"],["Services","services"],["UK Talent Show","talent"],["Collaborations","collaborations"],["Contact","contact"]];
 const services=[
