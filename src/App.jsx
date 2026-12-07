@@ -1,6 +1,9 @@
 import {useEffect,useState} from "react";
 import {motion} from "framer-motion";
-import {ArrowRight,ArrowUpRight,Menu,X,Instagram,Facebook,Youtube,Video,Layers3,Camera,Megaphone,Mic2,Sparkles,Users,Mail,MapPin,Play,CheckCircle2,Send,Clapperboard,Target,Building2} from "lucide-react";
+import {ArrowRight,ArrowUpRight,Menu,X,Video,Layers3,Camera,Megaphone,Mic2,Sparkles,Users,Mail,MapPin,Play,CheckCircle2,Send,Clapperboard,Target,Building2} from "lucide-react";
+const Instagram=()=> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>;
+const Facebook=()=> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.1h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V13h2.8v8z"/></svg>;
+const Youtube=()=> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12z"/></svg>;
 
 const nav=[["About","about"],["Services","services"],["UK Talent Show","talent"],["Collaborations","collaborations"],["Contact","contact"]];
 const services=[
